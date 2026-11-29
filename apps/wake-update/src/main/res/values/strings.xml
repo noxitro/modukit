@@ -10,6 +10,8 @@
     <string name="sky_caption_not_galaxy">ディープスリープは Galaxy の機能なので、この端末では起こすアプリはありません。</string>
     <string name="sky_title_none">スリープ中のアプリはありません</string>
     <string name="sky_caption_none">どのアプリも Play ストアで更新できます。</string>
+    <string name="sky_title_no_play">Play ストアのアプリは起きています</string>
+    <string name="sky_caption_no_play">スリープ中なのは Play ストア以外のアプリだけです。Play ストアのアプリは、そのまま更新できます。</string>
     <string name="sky_caption_sleeping">起動するまで、Play ストアで更新されません。</string>
     <plurals name="sky_unit_apps">
         <item quantity="other">個のアプリ</item>
