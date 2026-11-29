@@ -157,26 +157,7 @@ private fun TopBar(onOpenSettings: () -> Unit) {
 // ---- ディープスリープ中のアプリを選んで起こす ----
 
 private fun LazyListScope.idleContent(state: HomeUiState, actions: HomeActions, now: Long, animate: Boolean) {
-    item(key = "sky") {
-        val all = state.playApps + state.otherApps
-        if (all.isEmpty()) {
-            SkyPanel(
-                sky = Sky.NIGHT,
-                eyebrow = stringResource(R.string.sky_eyebrow_sleeping),
-                caption = stringResource(R.string.sky_caption_none),
-                animate = animate,
-            ) { SkyTitle(stringResource(R.string.sky_title_none)) }
-        } else {
-            SkyPanel(
-                sky = Sky.NIGHT,
-                eyebrow = stringResource(R.string.sky_eyebrow_sleeping),
-                caption = stringResource(R.string.sky_caption_sleeping),
-                iconPackages = all.take(ICON_STACK_SIZE).map { it.app.packageName },
-                moreCount = all.size - ICON_STACK_SIZE,
-                animate = animate,
-            ) { SkyCount(all.size, pluralStringResource(R.plurals.sky_unit_apps, all.size)) }
-        }
-    }
+    item(key = "sky") { SleepingSky(state, stringResource(R.string.sky_caption_sleeping), animate) }
 
     state.lastResult?.let { result ->
         item(key = "last") { LastResult(result, Modifier.padding(top = 12.dp)) }
@@ -334,7 +315,8 @@ private fun LastResult(result: WakeResult, modifier: Modifier = Modifier) {
 @Composable
 private fun IdleBottomBar(state: HomeUiState, actions: HomeActions) {
     when {
-        state.sleepingCount == 0 -> BottomActionBar(
+        // Play ストアのアプリが眠っていなければ、起こさなくても Play ストアで更新できる
+        state.sleepingCount == 0 || (state.playApps.isEmpty() && state.selectedCount == 0) -> BottomActionBar(
             label = stringResource(R.string.action_open_play_store),
             onClick = actions.onOpenPlayStore,
             outlined = true,
@@ -472,17 +454,44 @@ private fun SessionSky(state: HomeUiState, session: SessionStatus, animate: Bool
             )
         }
 
-        SessionPhase.NONE_WOKE, SessionPhase.ALL_ASLEEP -> {
-            val all = state.playApps + state.otherApps
-            SkyPanel(
-                sky = Sky.NIGHT,
-                eyebrow = stringResource(R.string.sky_eyebrow_sleeping),
-                caption = stringResource(R.string.sky_caption_none_woke),
-                iconPackages = all.take(ICON_STACK_SIZE).map { it.app.packageName },
-                moreCount = all.size - ICON_STACK_SIZE,
-                animate = animate,
-            ) { SkyCount(all.size, pluralStringResource(R.plurals.sky_unit_apps, all.size)) }
-        }
+        SessionPhase.NONE_WOKE, SessionPhase.ALL_ASLEEP ->
+            SleepingSky(state, stringResource(R.string.sky_caption_none_woke), animate)
+    }
+}
+
+/**
+ * ディープスリープ中のアプリの夜空。
+ *
+ * Play ストア以外のアプリは起こしても Play ストアでは更新されないので、数に含めない。
+ * Play ストア以外のアプリだけが眠っているときに「更新されません」と表示すると、
+ * 起こすボタンが押せないのに更新が残っているように見えてしまう。
+ */
+@Composable
+private fun SleepingSky(state: HomeUiState, caption: String, animate: Boolean) {
+    val apps = state.playApps
+    when {
+        apps.isNotEmpty() -> SkyPanel(
+            sky = Sky.NIGHT,
+            eyebrow = stringResource(R.string.sky_eyebrow_sleeping),
+            caption = caption,
+            iconPackages = apps.take(ICON_STACK_SIZE).map { it.app.packageName },
+            moreCount = apps.size - ICON_STACK_SIZE,
+            animate = animate,
+        ) { SkyCount(apps.size, pluralStringResource(R.plurals.sky_unit_apps, apps.size)) }
+
+        state.otherApps.isNotEmpty() -> SkyPanel(
+            sky = Sky.NIGHT,
+            eyebrow = stringResource(R.string.sky_eyebrow_sleeping),
+            caption = stringResource(R.string.sky_caption_no_play),
+            animate = animate,
+        ) { SkyTitle(stringResource(R.string.sky_title_no_play)) }
+
+        else -> SkyPanel(
+            sky = Sky.NIGHT,
+            eyebrow = stringResource(R.string.sky_eyebrow_sleeping),
+            caption = stringResource(R.string.sky_caption_none),
+            animate = animate,
+        ) { SkyTitle(stringResource(R.string.sky_title_none)) }
     }
 }
 

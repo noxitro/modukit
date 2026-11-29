@@ -9,6 +9,8 @@
     <string name="sky_caption_not_galaxy">Deep sleep is a Galaxy feature, so there is nothing to wake on this phone.</string>
     <string name="sky_title_none">No apps are in deep sleep</string>
     <string name="sky_caption_none">Every app can get updates from the Play Store.</string>
+    <string name="sky_title_no_play">Play Store apps are awake</string>
+    <string name="sky_caption_no_play">Only apps from other stores are asleep. Apps from the Play Store can update as usual.</string>
     <string name="sky_caption_sleeping">They won\'t update from the Play Store until they are opened.</string>
     <plurals name="sky_unit_apps">
         <item quantity="one">app</item>
