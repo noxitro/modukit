@@ -1,4 +1,4 @@
-<#
+﻿<#
   .SYNOPSIS
   modukit のアプリをビルドして、nox-apk-manager の配布フォルダ(Google Drive の builds/)に置く。
 
