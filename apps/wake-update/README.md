@@ -62,7 +62,7 @@ pwsh scripts\publish.ps1 -SkipBuild       # ビルド済みの APK をそのま�
 端末の nox-apk-manager を開くと「おこして更新」が出るので、「導入」をタップします。2 回目以降は「全て更新」に含まれます。
 
 - APK のコピーと `meta.json` の更新は nox-apk-manager の `scripts/publish-apk.ps1` に任せています。既定では modukit と同じ親フォルダの `nox-apk-manager` を使います。別の場所にあるときは `-ManagerDir` か環境変数 `NOX_APK_MANAGER` で指定してください
-- 配布ルートは `publish-apk.ps1` と同じく環境変数 `NOX_BUILDS_ROOT` で変えられます（既定は `G:\マイドライブ\builds`）
+- 配布ルートは `publish-apk.ps1` と同じく環境変数 `NOX_BUILDS_ROOT` で指定します（無ければ止まります）
 - ほかの自作アプリと同じく、release も debug 鍵で署名します。manager で debug と release を切り替えても上書きできます
 - nox-apk-manager は versionCode で更新を判定します。変更を配布するときは `build.gradle.kts` の `versionCode` と `versionName` を上げてください
 - 一覧に出る名前は APK の既定のアプリ名です。そのため文字列の既定（`values/`）を日本語にしています
