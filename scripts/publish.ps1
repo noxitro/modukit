@@ -1,4 +1,4 @@
-<#
+﻿<#
   .SYNOPSIS
   modukit のアプリをビルドして、nox-apk-manager の配布フォルダ(Google Drive の builds/)に置く。
 
@@ -63,7 +63,7 @@ foreach ($v in $variants) {
     & $publishApk -Project $App -Apk $apk -Variant $v -Description $description
 }
 
-$root = if ($env:NOX_BUILDS_ROOT) { $env:NOX_BUILDS_ROOT } else { "G:\マイドライブ\builds" }
+$root = if ($env:NOX_BUILDS_ROOT) { $env:NOX_BUILDS_ROOT } else { throw "環境変数 NOX_BUILDS_ROOT が無い(配布ルート)。配布しない環境なら置かずに終える" }
 $icon = Join-Path $appDir "distribution\icon.png"
 if (Test-Path $icon) {
     $iconDest = Join-Path $root "$App\icon.png"
