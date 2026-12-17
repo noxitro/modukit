@@ -29,6 +29,7 @@ jobs:
       gradle-tasks: ":apps:wake-update:testDebugUnitTest :apps:wake-update:assembleRelease"
       apk: apps/wake-update/build/outputs/apk/release/wake-update-release.apk
       description-file: apps/wake-update/distribution/description.txt
+      notes-file: apps/wake-update/distribution/notes.txt
       icon: apps/wake-update/distribution/icon.png
       sdk-packages: "platforms;android-37.2 build-tools;37.0.0"
       signing-cert-sha256: ${{ vars.SIGNING_CERT_SHA256 }}

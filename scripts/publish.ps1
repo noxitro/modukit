@@ -7,6 +7,7 @@
   - 配布は nox-apk-manager の scripts/publish-apk.ps1 に任せる(APK のコピーと meta.json の更新)
   - project 名(builds/ 直下のフォルダ名)は apps/ のフォルダ名と同じ
   - 説明文は apps/<App>/distribution/description.txt、未インストールの行に出すアイコンは同じ場所の icon.png
+  - この版で変わること(利用者向けの 1〜2 文)は同じ場所の notes.txt。版を上げるたびに書き換える(CD も同じファイルを読む)
   - 配布ルートは publish-apk.ps1 と同じく環境変数 NOX_BUILDS_ROOT で差し替えられる
 
   .EXAMPLE
@@ -58,9 +59,12 @@ if (-not $SkipBuild) {
 $descriptionFile = Join-Path $appDir "distribution\description.txt"
 $description = if (Test-Path $descriptionFile) { (Get-Content -Raw -Encoding UTF8 $descriptionFile).Trim() } else { $null }
 
+$notesFile = Join-Path $appDir "distribution\notes.txt"
+$notes = if (Test-Path $notesFile) { (Get-Content -Raw -Encoding UTF8 $notesFile).Trim() } else { $null }
+
 foreach ($v in $variants) {
     $apk = Join-Path $appDir "build\outputs\apk\$v\$App-$v.apk"
-    & $publishApk -Project $App -Apk $apk -Variant $v -Description $description
+    & $publishApk -Project $App -Apk $apk -Variant $v -Description $description -Notes $notes
 }
 
 $root = if ($env:NOX_BUILDS_ROOT) { $env:NOX_BUILDS_ROOT } else { throw "環境変数 NOX_BUILDS_ROOT が無い(配布ルート)。配布しない環境なら置かずに終える" }
