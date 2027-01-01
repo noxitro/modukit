@@ -67,6 +67,7 @@ pwsh scripts\publish.ps1 -SkipBuild       # ビルド済みの APK をそのま�
 - nox-apk-manager は versionCode で更新を判定します。変更を配布するときは `build.gradle.kts` の `versionCode` と `versionName` を上げてください
 - 一覧に出る名前は APK の既定のアプリ名です。そのため文字列の既定（`values/`）を日本語にしています
 - 説明文は `distribution/description.txt`、アイコンは `distribution/icon.png` です
+- この版で変わることは `distribution/notes.txt` に、使う人に向けて 1〜2 文で書きます。nox-apk-manager の更新の一覧と詳細に出ます。版を上げるたびに書き換えてください（同じ文のままだと、次の版の紹介にもその文が出ます）
 - 初めてビルドするときは Android SDK Platform 37 が必要です。SDK のライセンスに同意済みなら Gradle が自動で入れます
 
 署名の鍵が違う APK には上書きできません。別の PC でビルドしたものなど、鍵の違う版が端末に入っている場合は、いったんアンインストールしてから入れてください。
@@ -77,7 +78,7 @@ pwsh scripts\publish.ps1 -SkipBuild       # ビルド済みの APK をそのま�
 置くのは PC の `publish.ps1` と同じ 3 つ（APK・`meta.json`・`icon.png`）なので、あとは端末の nox-apk-manager で「全て更新」を押すだけです。
 中身は nox-apk-manager にある共通のワークフロー（[docs/CD.md](https://github.com/noxitro/nox-apk-manager/blob/main/docs/CD.md)）で、ほかのリポジトリからも同じように使えます。
 
-- Drive にある版より versionCode が大きいときだけ置きます。配布するときは `build.gradle.kts` の `versionCode` と `versionName` を上げて push してください
+- Drive にある版より versionCode が大きいときだけ置きます。配布するときは `build.gradle.kts` の `versionCode` と `versionName` を上げ、`distribution/notes.txt` を書き換えて push してください
 - 同じ版を置き直したいときは、GitHub の Actions →「wake-update CD」→「Run workflow」で「同じ versionCode の版が Drive にあっても置き直す」にチェックします
 - 過去の版の APK は消さずに残します（manager から古い版も入れ直せます）
 

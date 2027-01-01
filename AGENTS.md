@@ -49,6 +49,7 @@ Claude Code・GitHub Copilot・opencode など、このリポジトリで作業�
    - 置き場所は `<配布ルート>\<配布フォルダ>\<配布フォルダ>-<versionName>-<variant>.apk`。配布ルートは環境変数 `NOX_BUILDS_ROOT`(同期専用の Google アカウントのドライブ)。古い `G:\マイドライブ\` の下や、`builds\` の外には置かない。
    - 配布フォルダの名前(`-Project`)は、下の表の値をそのまま使う。リポジトリ名と違うことがある。打ち間違えると新しいフォルダができ、端末に別のアプリとして並ぶ。
    - variant は表のとおり。表に無い variant を足したり、置いている variant をやめたりしない。端末のアプリは既定で release を選び、無いときだけ debug を選ぶ。古い release が残ったまま debug だけ新しくしても、更新として出ない。
+   - **「この版で変わること」を添える。** `publish-apk.ps1` なら `-Notes "<文>"`、CI の共通ワークフローなら `notes-file`。端末のアプリが、更新の一覧と詳細に出す。利用者向けに 1〜2 文で、何ができるようになったか・何が直ったかを書く(コミットの本文や内部の名前をそのまま写さない)。直しだけの版も、何が直ったかを書く。
    - 同じフォルダの `meta.json` は置くコマンドが書く。`meta.json` が無いと、端末のアプリは package 名が分からず、入っている版と比べられない。版が `builds` に載っていないと、`versionCode` で比べられない。
    - ファイル名に日時などを足さない。決まった形でない名前の APK は、端末の一覧に出ない。
    - ビルドの出力先をドライブに向けない(ドライブの同期とビルドの書き込みがぶつかる)。
@@ -69,6 +70,7 @@ Claude Code・GitHub Copilot・opencode など、このリポジトリで作業�
 |---|---|
 | 配布フォルダ | `apps/` のフォルダ名と同じ(今は `wake-update`) |
 | 版を書く場所 | `apps/<アプリ>/build.gradle.kts` |
+| 「この版で変わること」を書く場所 | `apps/<アプリ>/distribution/notes.txt`。版を上げる PR の中で書き換えます(CD も手元の `publish.ps1` もこのファイルを読みます) |
 | 置く variant | release |
 | 検証 | `.github/workflows/<アプリ>-ci.yml` と同じテストを手元で通し、release をエミュレータで起動して確かめます |
 | 置くコマンド | `main` に取り込まれると `.github/workflows/<アプリ>-cd.yml` が置きます。CD が動かなかったとき(Actions の枠切れなど)だけ、手元から `pwsh scripts\publish.ps1 -App <アプリ>` で置きます |
